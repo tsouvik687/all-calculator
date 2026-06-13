@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Tools - EMI, GST, Age, BMI Calculator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Header -->
+   <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-8 px-4 text-center shadow-xl">
+    <div class="max-w-4xl mx-auto">
+     <h1 id="mainTitle" class="text-3xl md:text-4xl font-bold mb-2 drop-shadow-lg">🧮 Free Online Tools</h1>
+     <p id="subtitle" class="text-blue-100 text-lg">EMI, GST, Age, BMI, Percentage &amp; More</p>
+    </div>
+   </header><!-- Main Container -->
+   <div class="max-w-4xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-2"><!-- EMI Calculator -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">💰</span>
+      <h2 class="text-xl font-bold text-slate-800">EMI Calculator</h2>
+     </div>
+     <div class="space-y-3"><input type="number" id="loan" placeholder="Loan Amount (₹)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <input type="number" id="rate" placeholder="Interest Rate (%)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <input type="number" id="tenure" placeholder="Tenure (Months)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="calculateEMI()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Calculate EMI</button>
+      <div id="emiResult" class="text-center font-bold text-emerald-600 min-h-[24px]"></div>
+     </div>
+    </div><!-- GST Calculator -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🧾</span>
+      <h2 class="text-xl font-bold text-slate-800">GST Calculator (India)</h2>
+     </div>
+     <div class="space-y-3"><input type="number" id="gstAmount" placeholder="Amount (₹)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <select id="gstRate" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors bg-white"> <option value="">Select GST Rate</option> <option value="5">5%</option> <option value="12">12%</option> <option value="18">18%</option> <option value="28">28%</option> </select> <button onclick="calculateGST()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Calculate GST</button>
+      <div id="gstResult" class="text-center font-bold text-emerald-600 min-h-[24px] text-sm"></div>
+     </div>
+    </div><!-- Age Calculator -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🎂</span>
+      <h2 class="text-xl font-bold text-slate-800">Age Calculator</h2>
+     </div>
+     <div class="space-y-3"><label class="block text-sm text-slate-600 font-medium">Date of Birth</label> <input type="date" id="dob" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="calculateAge()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Calculate Age</button>
+      <div id="ageResult" class="text-center font-bold text-emerald-600 min-h-[24px]"></div>
+     </div>
+    </div><!-- BMI Calculator -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">⚖️</span>
+      <h2 class="text-xl font-bold text-slate-800">BMI Calculator</h2>
+     </div>
+     <div class="space-y-3"><input type="number" id="weight" placeholder="Weight (kg)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <input type="number" id="height" placeholder="Height (cm)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="calculateBMI()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Calculate BMI</button>
+      <div id="bmiResult" class="text-center font-bold min-h-[24px]"></div>
+     </div>
+    </div><!-- Percentage Calculator -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">📊</span>
+      <h2 class="text-xl font-bold text-slate-800">Percentage Calculator</h2>
+     </div>
+     <div class="space-y-3"><input type="number" id="part" placeholder="Part Value" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <input type="number" id="whole" placeholder="Total Value" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="calculatePercentage()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Calculate Percentage</button>
+      <div id="percentResult" class="text-center font-bold text-emerald-600 min-h-[24px]"></div>
+     </div>
+    </div><!-- Loan Comparison -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🏦</span>
+      <h2 class="text-xl font-bold text-slate-800">Loan Comparison</h2>
+     </div>
+     <div class="space-y-3"><input type="number" id="loan1" placeholder="Loan 1 EMI (₹)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <input type="number" id="loan2" placeholder="Loan 2 EMI (₹)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="compareLoan()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">Compare</button>
+      <div id="loanCompareResult" class="text-center font-bold text-emerald-600 min-h-[24px]"></div>
+     </div>
+    </div><!-- Unit Converter -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300 md:col-span-2">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">📏</span>
+      <h2 class="text-xl font-bold text-slate-800">Unit Converter</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-4">
+      <div class="space-y-3"><input type="number" id="km" placeholder="Kilometers" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="convertKMtoMiles()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl">KM → Miles</button>
+      </div>
+      <div class="space-y-3"><input type="number" id="miles" placeholder="Miles" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="convertMilesToKM()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg hover:shadow-xl">Miles → KM</button>
+      </div>
+     </div>
+     <div id="unitResult" class="text-center font-bold text-emerald-600 min-h-[24px] mt-4"></div>
+    </div><!-- Temperature Converter -->
+    <div class="bg-white/95 backdrop-blur rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-blue-500/20 transition-all duration-300 md:col-span-2">
+     <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🌡️</span>
+      <h2 class="text-xl font-bold text-slate-800">Temperature Converter</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-4">
+      <div class="space-y-3"><input type="number" id="celsius" placeholder="Celsius (°C)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="convertCelsius()" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition-all shadow-lg hover:shadow-xl">°C → °F</button>
+      </div>
+      <div class="space-y-3"><input type="number" id="fahrenheit" placeholder="Fahrenheit (°F)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors"> <button onclick="convertFahrenheit()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all shadow-lg hover:shadow-xl">°F → °C</button>
+      </div>
+     </div>
+     <div id="tempResult" class="text-center font-bold text-emerald-600 min-h-[24px] mt-4"></div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="text-center py-6 text-blue-200 text-sm">
+    <p>Made with ❤️ for everyday calculations</p>
+   </footer>
+  </div>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            main_title: "🧮 Free Online Tools",
+            subtitle: "EMI, GST, Age, BMI, Percentage & More"
+        };
+
+        let config = { ...defaultConfig };
+
+        // EMI Calculator
+        function calculateEMI() {
+            const P = parseFloat(document.getElementById("loan").value);
+            const annualRate = parseFloat(document.getElementById("rate").value);
+            const N = parseFloat(document.getElementById("tenure").value);
+            
+            if (!P || !annualRate || !N || P <= 0 || annualRate <= 0 || N <= 0) {
+                document.getElementById("emiResult").innerHTML = '<span class="text-red-500">Please enter valid values</span>';
+                return;
+            }
+            
+            const R = annualRate / 12 / 100;
+            const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+            const totalAmount = EMI * N;
+            const totalInterest = totalAmount - P;
+            
+            document.getElementById("emiResult").innerHTML = `
+                <div class="text-emerald-600">Monthly EMI: ₹${EMI.toFixed(2)}</div>
+                <div class="text-sm text-slate-500 mt-1">Total Interest: ₹${totalInterest.toFixed(2)} | Total: ₹${totalAmount.toFixed(2)}</div>
+            `;
+        }
+
+        // GST Calculator
+        function calculateGST() {
+            const amount = parseFloat(document.getElementById("gstAmount").value);
+            const rate = parseFloat(document.getElementById("gstRate").value);
+            
+            if (!amount || !rate || amount <= 0) {
+                document.getElementById("gstResult").innerHTML = '<span class="text-red-500">Please enter valid amount and select GST rate</span>';
+                return;
+            }
+            
+            const gst = (amount * rate) / 100;
+            const cgst = gst / 2;
+            const sgst = gst / 2;
+            
+            document.getElementById("gstResult").innerHTML = `
+                <div class="text-emerald-600">Total GST: ₹${gst.toFixed(2)}</div>
+                <div class="text-sm text-slate-500 mt-1">CGST: ₹${cgst.toFixed(2)} | SGST: ₹${sgst.toFixed(2)}</div>
+                <div class="text-blue-600 font-bold mt-1">Final Amount: ₹${(amount + gst).toFixed(2)}</div>
+            `;
+        }
+
+        // Age Calculator
+        function calculateAge() {
+            const dobInput = document.getElementById("dob").value;
+            
+            if (!dobInput) {
+                document.getElementById("ageResult").innerHTML = '<span class="text-red-500">Please select your date of birth</span>';
+                return;
+            }
+            
+            const dob = new Date(dobInput);
+            const today = new Date();
+            
+            if (dob > today) {
+                document.getElementById("ageResult").innerHTML = '<span class="text-red-500">Date of birth cannot be in the future</span>';
+                return;
+            }
+            
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const totalDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+            
+            document.getElementById("ageResult").innerHTML = `
+                <div class="text-emerald-600">${years} years, ${months} months, ${days} days</div>
+                <div class="text-sm text-slate-500 mt-1">Total: ${totalDays.toLocaleString()} days old 🎉</div>
+            `;
+        }
+
+        // BMI Calculator
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById("weight").value);
+            const heightCm = parseFloat(document.getElementById("height").value);
+            
+            if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+                document.getElementById("bmiResult").innerHTML = '<span class="text-red-500">Please enter valid weight and height</span>';
+                return;
+            }
+            
+            const heightM = heightCm / 100;
+            const bmi = weight / (heightM * heightM);
+            
+            let category = "";
+            let colorClass = "";
+            
+            if (bmi < 18.5) {
+                category = "Underweight";
+                colorClass = "text-yellow-600";
+            } else if (bmi < 25) {
+                category = "Normal weight ✅";
+                colorClass = "text-emerald-600";
+            } else if (bmi < 30) {
+                category = "Overweight";
+                colorClass = "text-orange-500";
+            } else {
+                category = "Obese";
+                colorClass = "text-red-500";
+            }
+            
+            document.getElementById("bmiResult").innerHTML = `
+                <div class="${colorClass}">BMI: ${bmi.toFixed(1)}</div>
+                <div class="text-sm ${colorClass} mt-1">${category}</div>
+            `;
+        }
+
+        // Percentage Calculator
+        function calculatePercentage() {
+            const part = parseFloat(document.getElementById("part").value);
+            const whole = parseFloat(document.getElementById("whole").value);
+            
+            if (isNaN(part) || isNaN(whole) || whole === 0) {
+                document.getElementById("percentResult").innerHTML = '<span class="text-red-500">Please enter valid values (total cannot be 0)</span>';
+                return;
+            }
+            
+            const percentage = (part / whole) * 100;
+            
+            document.getElementById("percentResult").innerHTML = `
+                <div class="text-emerald-600">${part} is ${percentage.toFixed(2)}% of ${whole}</div>
+            `;
+        }
+
+        // Loan Comparison
+        function compareLoan() {
+            const loan1 = parseFloat(document.getElementById("loan1").value);
+            const loan2 = parseFloat(document.getElementById("loan2").value);
+            
+            if (!loan1 || !loan2 || loan1 <= 0 || loan2 <= 0) {
+                document.getElementById("loanCompareResult").innerHTML = '<span class="text-red-500">Please enter valid EMI amounts</span>';
+                return;
+            }
+            
+            const diff = Math.abs(loan1 - loan2);
+            const better = loan1 < loan2 ? "Loan 1" : loan1 > loan2 ? "Loan 2" : "Both Equal";
+            const savings = loan1 !== loan2 ? `Save ₹${diff.toFixed(2)}/month` : "";
+            
+            document.getElementById("loanCompareResult").innerHTML = `
+                <div class="text-emerald-600">🏆 ${better} is better!</div>
+                ${savings ? `<div class="text-sm text-blue-600 mt-1">${savings}</div>` : ''}
+            `;
+        }
+
+        // Unit Converters
+        function convertKMtoMiles() {
+            const km = parseFloat(document.getElementById("km").value);
+            
+            if (!km && km !== 0) {
+                document.getElementById("unitResult").innerHTML = '<span class="text-red-500">Please enter kilometers</span>';
+                return;
+            }
+            
+            const miles = km * 0.621371;
+            document.getElementById("unitResult").innerHTML = `<span class="text-emerald-600">${km} km = ${miles.toFixed(4)} miles</span>`;
+        }
+
+        function convertMilesToKM() {
+            const miles = parseFloat(document.getElementById("miles").value);
+            
+            if (!miles && miles !== 0) {
+                document.getElementById("unitResult").innerHTML = '<span class="text-red-500">Please enter miles</span>';
+                return;
+            }
+            
+            const km = miles * 1.60934;
+            document.getElementById("unitResult").innerHTML = `<span class="text-emerald-600">${miles} miles = ${km.toFixed(4)} km</span>`;
+        }
+
+        // Temperature Converters
+        function convertCelsius() {
+            const celsius = parseFloat(document.getElementById("celsius").value);
+            
+            if (isNaN(celsius)) {
+                document.getElementById("tempResult").innerHTML = '<span class="text-red-500">Please enter temperature in Celsius</span>';
+                return;
+            }
+            
+            const fahrenheit = (celsius * 9/5) + 32;
+            document.getElementById("tempResult").innerHTML = `<span class="text-emerald-600">${celsius}°C = ${fahrenheit.toFixed(2)}°F</span>`;
+        }
+
+        function convertFahrenheit() {
+            const fahrenheit = parseFloat(document.getElementById("fahrenheit").value);
+            
+            if (isNaN(fahrenheit)) {
+                document.getElementById("tempResult").innerHTML = '<span class="text-red-500">Please enter temperature in Fahrenheit</span>';
+                return;
+            }
+            
+            const celsius = (fahrenheit - 32) * 5/9;
+            document.getElementById("tempResult").innerHTML = `<span class="text-emerald-600">${fahrenheit}°F = ${celsius.toFixed(2)}°C</span>`;
+        }
+
+        // Element SDK Integration
+        async function onConfigChange(newConfig) {
+            config = { ...defaultConfig, ...newConfig };
+            
+            document.getElementById("mainTitle").textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById("subtitle").textContent = config.subtitle || defaultConfig.subtitle;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle]
+            ]);
+        }
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce2e79c76441f0a',t:'MTc3MTEzODU4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
